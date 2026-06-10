@@ -1,7 +1,7 @@
 from langchain_google_genai import ChatGoogleGenerativeAI
 from dotenv import load_dotenv
 import streamlit as st
-from langchain_core.prompts import PromptTemplate
+from langchain_core.prompts import PromptTemplate, load_prompt
 
 load_dotenv()
 
@@ -15,23 +15,7 @@ style_input = st.selectbox("Select explanation style", ["Beginner-friendly", "Te
 
 length_input = st.selectbox("Select explanation lenght", ["short", "medium", "long"])
 
-template = PromptTemplate(
-    template = """
-Summarize the paper "{paper_input}".
-
-Style: {style_input}
-Length: {length_input}
-
-Requirements:
-- Explain the core idea clearly.
-- Include key mathematical details only if relevant.
-- Add a simple analogy.
-- Add a small code example only if it helps.
-- If information is unavailable, say "Insufficient information available".
-""",
-
-input_variables=["paper_input", "style_input", "length_input"]
-)
+template = load_prompt("template.json")
 
 prompt = template.invoke({
     "paper_input" : paper_input,

@@ -1,0 +1,17 @@
+{
+    "name": null,
+    "input_variables": [
+        "length_input",
+        "paper_input",
+        "style_input"
+    ],
+    "optional_variables": [],
+    "output_parser": null,
+    "partial_variables": {},
+    "metadata": null,
+    "tags": null,
+    "template": "\nSummarize the paper \"{paper_input}\".\n\nStyle: {style_input}\nLength: {length_input}\n\nRequirements:\n- Explain the core idea clearly.\n- Include key mathematical details only if relevant.\n- Add a simple analogy.\n- Add a small code example only if it helps.\n- If information is unavailable, say \"Insufficient information available\".\n",
+    "template_format": "f-string",
+    "validate_template": true,
+    "_type": "prompt"
+}
